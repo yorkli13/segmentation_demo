@@ -1,0 +1,27 @@
+# 算法与完整实现（本次不上传）
+Lib/
+
+# 数据集、训练产物与验证结果
+dataset/
+runs/
+validation/
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 模型权重与导出文件
+*.pth
+*.pt
+*.onnx
+
+# 日志
+*.log
+
+# 操作系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

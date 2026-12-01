@@ -1,0 +1,47 @@
+DATASET:
+  IGNORE_LABEL: null
+  NUM_CLASSES: 2
+  USE_TILE: false
+  TILE_STEP_SIZE: 0.8
+  TILE_BATCH: 8
+  MIN_SIZE: 25
+train:
+  batch_size: 4
+  epoch: 300
+  width: 320
+  height: 320
+  width_user_modified: false
+  height_user_modified: false
+  split_ratio: 0.8
+  num_workers: 0
+  persistent_workers: true
+  pin_memory: true
+  PRINT_INTERVAL: 1
+  LARGEST_COMPONENT: false
+  TRANSPOSE: true
+  isLoad: false
+  stop_train: false
+OPTIMIZER:
+  LR: 0.0001
+  WEIGHT_DECAY: 0.0001
+MODEL:
+  NAME: unetv2
+  BACKBONE: resnet18
+METRIC:
+  NAME: SegMetric
+  SCORE: 0.6
+  IOU_CONSTRAINT: 0.3
+  MIN_AREA: 10
+test:
+  thresh:
+    strict:
+      iou: 0.7
+    normal:
+      iou: 0.5
+    loose:
+      iou: 0.3
+  AREA_THRESHOLD: 5
+infer:
+  AREA_THRESHOLD: 5
+roi_path: ''
+mask_img: ''
